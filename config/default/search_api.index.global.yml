@@ -249,6 +249,14 @@ field_settings:
     dependencies:
       module:
         - node
+  title_unstemmed:
+    label: 'Title (unstemmed, for fuzzy matching)'
+    datasource_id: 'entity:node'
+    property_path: title
+    type: solr_text_unstemmed
+    dependencies:
+      module:
+        - node
   type:
     label: 'Content type'
     datasource_id: 'entity:node'
@@ -327,6 +335,7 @@ processor_settings:
       - field_page_description
       - spellcheck
       - title
+      - title_unstemmed
       - type
     title: true
     alt: true
