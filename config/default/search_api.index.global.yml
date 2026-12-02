@@ -221,6 +221,15 @@ field_settings:
     property_path: saa_field_document_upload
     type: text
     boost: 0.0
+  spellcheck:
+    label: 'Spellcheck (aggregated)'
+    property_path: aggregated_field
+    type: solr_text_spellcheck
+    configuration:
+      type: union
+      fields:
+        - 'entity:node/body'
+        - 'entity:node/title'
   status:
     label: Published
     datasource_id: 'entity:node'
@@ -316,6 +325,7 @@ processor_settings:
     all_fields: false
     fields:
       - field_page_description
+      - spellcheck
       - title
       - type
     title: true
