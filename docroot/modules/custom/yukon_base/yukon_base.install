@@ -16,3 +16,12 @@ function yukon_base_update_9001() {
   \Drupal::service('single_content_sync.importer')->importFromFile($folder_path . '/assets/block_content-basic-f57e0545-bb31-41d3-8527-706b62cdcef2.yml');
   \Drupal::service('single_content_sync.importer')->importFromFile($folder_path . '/assets/block_content-icon-972ab644-d69b-4ad3-8f01-a729205c6f1f.yml');
 }
+
+/**
+ * Back-fill empty untranslatable boolean fields (refs #1234).
+ */
+function yukon_base_update_10001() {
+  require_once __DIR__ . '/scripts/backfill-untranslatable-booleans.php';
+  $inserted = yukon_base_backfill_untranslatable_booleans();
+  return t('Inserted @count missing boolean field values.', ['@count' => $inserted]);
+}
