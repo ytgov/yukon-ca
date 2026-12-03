@@ -9,7 +9,8 @@
  * 0, which core treats as a change to a non-translatable field, so saving then
  * fails for pages that also have a translation (refs #1234).
  *
- * Runs from yukon_base_update_10001(), or standalone without a deployment:
+ * Runs from yukon_base_deploy_backfill_untranslatable_booleans(), or standalone
+ * without a deployment:
  * drush php:script docroot/modules/custom/yukon_base/scripts/backfill-untranslatable-booleans.php
  * It is safe to run repeatedly: it only inserts rows that are missing.
  */
@@ -80,8 +81,8 @@ function yukon_base_backfill_untranslatable_booleans(): int {
   return $inserted;
 }
 
-// Run directly only when invoked as a standalone drush script; during updb the
-// update hook calls the function itself.
-if (!function_exists('yukon_base_update_10001')) {
+// Run directly only when invoked as a standalone drush script; during a deploy
+// the deploy hook calls the function itself.
+if (!function_exists('yukon_base_deploy_backfill_untranslatable_booleans')) {
   echo 'Inserted ' . yukon_base_backfill_untranslatable_booleans() . " rows.\n";
 }
