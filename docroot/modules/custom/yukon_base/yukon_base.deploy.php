@@ -45,7 +45,69 @@ function yukon_base_deploy_repair_opening_times() {
 
   // Direct writes bypass the entity API, so clear what it would have cleared.
   \Drupal::entityTypeManager()->getStorage('paragraph')->resetCache();
+  $french = _yukon_base_copy_english_times_to_french();
   Cache::invalidateTags(['rendered']);
 
-  return sprintf('Repaired %d opening and %d closing times.', $counts['field_opening_time'], $counts['field_closing_time']);
+  return sprintf('Repaired %d opening and %d closing times; copied English times to %d French rows.', $counts['field_opening_time'], $counts['field_closing_time'], $french);
+}
+
+/**
+ * Replaces French times that were never converted with the English ones.
+ *
+ * French pages have their own paragraphs, so rows are paired by position, and
+ * only where both languages list the same number of days.
+ *
+ * @return int
+ *   The number of French rows changed.
+ */
+function _yukon_base_copy_english_times_to_french() {
+  $etm = \Drupal::entityTypeManager();
+  /** @var \Drupal\Core\Entity\RevisionableStorageInterface $storage */
+  $storage = $etm->getStorage('paragraph');
+  $fields = ['field_opening_time', 'field_closing_time'];
+  // Unconverted values are small HHMM numbers; real times are 02:46 or later.
+  $unconverted = fn($value) => $value > 0 && $value < 10000;
+  $load = function ($item, string $langcode) use ($storage) {
+    /** @var \Drupal\paragraphs\ParagraphInterface|null $paragraph */
+    $paragraph = $item ? $storage->loadRevision($item->target_revision_id) : NULL;
+    return $paragraph && $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph;
+  };
+  $changed = 0;
+
+  foreach ($etm->getStorage('node')->loadByProperties(['type' => 'directory_records_places']) as $node) {
+    /** @var \Drupal\node\NodeInterface $node */
+    if (!$node->hasTranslation('fr')) {
+      continue;
+    }
+    $english_days = $node->getUntranslated()->get('field_opening_times');
+    $french_days = $node->getTranslation('fr')->get('field_opening_times');
+    if (count($english_days) !== count($french_days)) {
+      continue;
+    }
+    foreach ($french_days as $day => $french_item) {
+      $french_day = $load($french_item, 'fr');
+      $english_day = $load($english_days->get($day), 'en');
+      // Other paragraph types in this field have no time rows.
+      if (!$french_day?->hasField('field_opening_time_paragraph') || !$english_day?->hasField('field_opening_time_paragraph')) {
+        continue;
+      }
+      foreach ($french_day->get('field_opening_time_paragraph') as $delta => $item) {
+        $french = $load($item, 'fr');
+        $english = $load($english_day->get('field_opening_time_paragraph')->get($delta), 'en');
+        if (!$french || !$english || !array_filter($fields, fn($field) => $unconverted($french->get($field)->value))) {
+          continue;
+        }
+        if (array_filter($fields, fn($field) => $english->get($field)->value === NULL || $unconverted($english->get($field)->value))) {
+          continue;
+        }
+        foreach ($fields as $field) {
+          $french->set($field, $english->get($field)->value);
+        }
+        $french->save();
+        $changed++;
+      }
+    }
+  }
+
+  return $changed;
 }
