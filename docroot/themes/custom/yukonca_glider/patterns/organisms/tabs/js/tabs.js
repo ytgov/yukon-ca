@@ -42,12 +42,12 @@
     attach (context) {
       // For bootstrap 5.2.
       const winLocation = window.location;
-      const showHashStep = () => {
+      $(once('initHash', document, context)).ready(() => {
         /* Navigate to tab if it exists in the URL. */
         if (winLocation.hash.substr(0, 1) === '#') {
           $(`a[data-bs-toggle="tab"][data-bs-target="${winLocation.hash}"]`).tab('show');
         }
-        // Set prev/next button visibility based on which tab is active
+        // Set initial prev/next button visibility based on which tab is active
         // after any hash-based navigation. Without this, the Previous button
         // stays hidden when landing directly on a non-first step via URL.
         $('.pills-arrow .btn-links').removeClass('hide');
@@ -57,12 +57,6 @@
         if ($('.nav-pills .nav-item:last-child a').hasClass('active')) {
           $('.pills-arrow .next-step.btn-links').addClass('hide');
         }
-      };
-      $(once('initHash', document, context)).ready(() => {
-        showHashStep();
-        // Same-page links to a step (#nav-...) only change the hash, so the
-        // page never reloads; switch the step when the hash changes too.
-        window.addEventListener('hashchange', showHashStep);
       });
 
       $(once('changeWindowHash', 'a[data-bs-toggle="tab"]', context)).on('shown.bs.tab', (e) => {
