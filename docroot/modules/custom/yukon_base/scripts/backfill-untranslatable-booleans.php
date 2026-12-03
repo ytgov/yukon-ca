@@ -49,19 +49,27 @@ function yukon_base_backfill_untranslatable_booleans(): int {
     $data_table = $table_mapping->getDedicatedDataTableName($field_storage);
     $revision_table = $table_mapping->getDedicatedRevisionTableName($field_storage);
     // Untranslatable values are stored under the node's original language.
-    $current = $database->query("INSERT INTO {{$data_table}} (bundle, deleted, entity_id, revision_id, langcode, delta, $column)
+    $placeholders = [];
+    foreach (array_values($bundles) as $i => $bundle) {
+      $placeholders[":bundle$i"] = $bundle;
+    }
+    $in = implode(', ', array_keys($placeholders));
+    $current = $database->prepareStatement("INSERT INTO {{$data_table}} (bundle, deleted, entity_id, revision_id, langcode, delta, $column)
       SELECT n.type, 0, n.nid, d.vid, n.langcode, 0, 0
       FROM {node} n
       INNER JOIN {node_field_data} d ON d.nid = n.nid AND d.langcode = n.langcode
-      WHERE n.type IN (:bundles[])
-      AND NOT EXISTS (SELECT 1 FROM {{$data_table}} x WHERE x.entity_id = n.nid AND x.langcode = n.langcode)", [':bundles[]' => $bundles]);
-    $revisions = $database->query("INSERT INTO {{$revision_table}} (bundle, deleted, entity_id, revision_id, langcode, delta, $column)
+      WHERE n.type IN ($in)
+      AND NOT EXISTS (SELECT 1 FROM {{$data_table}} x WHERE x.entity_id = n.nid AND x.langcode = n.langcode)", [], TRUE);
+    $revisions = $database->prepareStatement("INSERT INTO {{$revision_table}} (bundle, deleted, entity_id, revision_id, langcode, delta, $column)
       SELECT n.type, 0, r.nid, r.vid, n.langcode, 0, 0
       FROM {node_revision} r
       INNER JOIN {node} n ON n.nid = r.nid
-      WHERE n.type IN (:bundles[])
-      AND NOT EXISTS (SELECT 1 FROM {{$revision_table}} x WHERE x.revision_id = r.vid AND x.langcode = n.langcode)", [':bundles[]' => $bundles]);
-    $inserted += $current->rowCount() + $revisions->rowCount();
+      WHERE n.type IN ($in)
+      AND NOT EXISTS (SELECT 1 FROM {{$revision_table}} x WHERE x.revision_id = r.vid AND x.langcode = n.langcode)", [], TRUE);
+    foreach ([$current, $revisions] as $statement) {
+      $statement->execute($placeholders);
+      $inserted += $statement->rowCount();
+    }
   }
 
   // Rows were written directly, so drop cached entities that lack them.
