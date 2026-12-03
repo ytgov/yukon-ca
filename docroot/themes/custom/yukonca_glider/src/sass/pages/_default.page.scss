@@ -58,8 +58,9 @@ h3 {
 
 .click-to-call-floating-button {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
+  // Clear the 56px Back to top button, 20px from the bottom right, and align with it.
+  bottom: 92px;
+  right: 20px;
   z-index: 1000;
 }
 
