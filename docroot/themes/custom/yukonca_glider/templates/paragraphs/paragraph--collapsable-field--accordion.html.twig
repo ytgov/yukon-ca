@@ -39,7 +39,9 @@
  */
 #}
 
+{# The first item in the page's collapsible list is open by default (#1230). #}
 {{ pattern('accordion_item', {
   title: paragraph.field_title.value,
   content: content|without('field_title'),
+  expanded: paragraph.getParentEntity().field_collapsible_items.0.target_id == paragraph.id(),
 }, 'default') }}
