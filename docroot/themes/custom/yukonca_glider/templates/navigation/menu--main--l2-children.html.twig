@@ -38,10 +38,10 @@
   </div>
 {% endif %}
 <div class="accordion l2-accordion">
-  {{ menus.menu_links(items, attributes, 0) }}
+  {{ menus.menu_links(items, attributes, 0, section_keys|first) }}
 </div>
 
-{% macro menu_links(items, attributes, menu_level) %}
+{% macro menu_links(items, attributes, menu_level, first_section_key) %}
   {% import _self as menus %}
   {% if items %}
     {% if menu_level == 0 %}
@@ -67,13 +67,13 @@
           {% endset %}
           {{ pattern('accordion_item', {
             title: section_title,
-            content: menus.menu_links(item.below, attributes, menu_level + 1),
-            expanded: false,
+            content: menus.menu_links(item.below, attributes, menu_level + 1, first_section_key),
+            expanded: key == first_section_key,
           }) }}
         {% else %}
           {{ link(item.title, item.url, { 'class':['font-medium']}) }}
           {% if menu_level > 0 and item.below %}
-            {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
+            {{ menus.menu_links(item.below, attributes, menu_level + 1, first_section_key) }}
           {% endif %}
         {% endif %}
       </li>
