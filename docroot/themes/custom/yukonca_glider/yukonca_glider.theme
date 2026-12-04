@@ -6,6 +6,7 @@
  */
 
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\StringTranslation\ByteSizeMarkup;
@@ -46,6 +47,30 @@ function yukonca_glider_preprocess_paragraph(&$variables) {
 
   global $base_url;
   if ($parentBundle == 'secondary_content') {
+    // Subcategory links: a blank link text falls back to the target node's
+    // title (if the viewer can access it), otherwise to the URL (refs #1231).
+    $links = [];
+    $cache = CacheableMetadata::createFromRenderArray($variables);
+    foreach ($paragraph->get('field_subcategory_links') as $item) {
+      $url = $item->getUrl();
+      $title = $item->title;
+      if ($title === NULL || trim($title) === '') {
+        $title = $url->toString();
+        $params = $url->isRouted() ? $url->getRouteParameters() : [];
+        if (!empty($params['node']) && ($target = Node::load($params['node']))) {
+          $target = \Drupal::service('entity.repository')->getTranslationFromContext($target);
+          $access = $target->access('view', NULL, TRUE);
+          $cache->addCacheableDependency($target)->addCacheableDependency($access);
+          if ($access->isAllowed()) {
+            $title = $target->label();
+          }
+        }
+      }
+      $links[] = ['title' => $title, 'url' => $url];
+    }
+    $variables['subcategory_links'] = $links;
+    $cache->applyTo($variables);
+
     if (!empty($paragraph->field_landing_page_level_2->target_id)) {
       $node = Node::load($paragraph->field_landing_page_level_2->target_id);
       $alias = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $paragraph->field_landing_page_level_2->target_id);
