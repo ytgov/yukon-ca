@@ -7,19 +7,19 @@
     <ul>
       {% if links['#items'] %}
         {% for link in links['#items'] %}
-          <li class="link-item">
-            {% if link.url is not empty and (not max_links or loop.index <= max_links) %}
+          {% if link.url is not empty and (not max_links or loop.index <= max_links) %}
+            <li class="link-item">
               {{ link(link.title, link.url, {'class': ['font-medium']}) }}
-            {% endif %}
-          </li>
+            </li>
+          {% endif %}
         {% endfor %}
       {% else %}
         {% for link in links %}
-          <li class="link-item">
-            {% if link.url is not empty and (not max_links or loop.index <= max_links) %}
+          {% if link.url is not empty and (not max_links or loop.index <= max_links) %}
+            <li class="link-item">
               {{ link(link.title, link.url, {'class': ['font-medium']}) }}
-            {% endif %}
-          </li>
+            </li>
+          {% endif %}
         {% endfor %}
       {% endif %}
     </ul>
