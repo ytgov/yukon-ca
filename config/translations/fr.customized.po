@@ -1409,3 +1409,6 @@ msgstr "vendredi"
 
 msgid "Saturday"
 msgstr "samedi"
+
+msgid "Did you mean:"
+msgstr "Vouliez-vous dire :"
