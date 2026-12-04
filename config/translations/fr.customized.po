@@ -1412,3 +1412,6 @@ msgstr "samedi"
 
 msgid "@alt (opens in a new tab)"
 msgstr "@alt (s'ouvre dans un nouvel onglet)"
+
+msgid "Did you mean:"
+msgstr "Vouliez-vous dire :"
