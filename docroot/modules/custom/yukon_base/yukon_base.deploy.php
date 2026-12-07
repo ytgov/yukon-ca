@@ -79,3 +79,12 @@ function yukon_base_deploy_1055_normalize_cta_links() {
 
   return 'Updated ' . count($fixed) . ' Call to action links. Needs manual fix (no matching page): ' . ($manual ? implode('; ', $manual) : 'none');
 }
+
+/**
+ * Back-fill empty untranslatable boolean fields (refs #1234).
+ */
+function yukon_base_deploy_backfill_untranslatable_booleans() {
+  require_once __DIR__ . '/scripts/backfill-untranslatable-booleans.php';
+  $inserted = yukon_base_backfill_untranslatable_booleans();
+  return t('Inserted @count missing boolean field values.', ['@count' => $inserted]);
+}
