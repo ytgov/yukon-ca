@@ -587,6 +587,48 @@ function yukonca_glider_preprocess_node__documents(&$variables) {
 }
 
 /**
+ * Builds the message for a page that is missing the requested language.
+ */
+function _yukonca_glider_language_fallback_message(NodeInterface $node, string $request_langcode) {
+  return t('The content of this page is being displayed in %fallback-language because it is not available in %request-language.', [
+    '%fallback-language' => $node->language()->getName(),
+    // Get the native language name with getLanguageName().
+    '%request-language' => \Drupal::languageManager()
+      ->getLanguageName($request_langcode),
+  ]);
+}
+
+/**
+ * Implements hook_preprocess_status_messages().
+ *
+ * Replaces the fallback message on pages marked as not requiring translation.
+ * Done here because the message is added by this theme for anonymous users and
+ * by blinker_core for everyone else.
+ */
+function yukonca_glider_preprocess_status_messages(array &$variables) {
+  $route_match = \Drupal::routeMatch();
+  $node = $route_match->getParameter('node');
+  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+
+  if ($route_match->getRouteName() !== 'entity.node.canonical'
+    || !$node instanceof NodeInterface
+    || $node->hasTranslation($langcode)
+    || !$node->hasField('field_translation_status')
+    || $node->get('field_translation_status')->value !== 'not_required'
+  ) {
+    return;
+  }
+
+  $fallback = (string) _yukonca_glider_language_fallback_message($node, $langcode);
+  foreach ($variables['message_list']['warning'] ?? [] as $key => $message) {
+    if ((string) $message === $fallback) {
+      // Placeholder wording until the client confirms the text.
+      $variables['message_list']['warning'][$key] = t('This page will not be translated.');
+    }
+  }
+}
+
+/**
  * Implements template_proprocess_page().
  */
 function yukonca_glider_preprocess_page(&$variables) {
@@ -603,13 +645,7 @@ function yukonca_glider_preprocess_page(&$variables) {
 
     // If the node doesn't have a translation in the requested language.
     if (in_array('anonymous', $roles) && $node && !$node->hasTranslation($request_langcode)) {
-      $message = t('The content of this page is being displayed in %fallback-language because it is not available in %request-language.', [
-        '%fallback-language' => $node->language()->getName(),
-        // Get the native language name with getLanguageName().
-        '%request-language' => \Drupal::languageManager()
-          ->getLanguageName($request_langcode),
-      ]);
-      \Drupal::messenger()->addWarning($message);
+      \Drupal::messenger()->addWarning(_yukonca_glider_language_fallback_message($node, $request_langcode));
 
     }
   }
