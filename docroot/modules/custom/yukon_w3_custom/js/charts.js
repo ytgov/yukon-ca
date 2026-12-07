@@ -16,6 +16,9 @@
               enabled: false
             };
             
+            // #1242: square corners (v13 default is rounded); wins over content JSON.
+            options = Highcharts.merge(options, {plotOptions: {series: {borderRadius: 0}}});
+
             Highcharts.chart('chart-graph-' + key, options);
         }
 
