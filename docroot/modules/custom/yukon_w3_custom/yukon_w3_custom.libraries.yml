@@ -10,5 +10,5 @@ yukon_w3_custom.chart_js:
     theme:
       css/highcharts.css: {}
   js:
-    '//code.highcharts.com/highcharts.js': { type: external }
+    '//code.highcharts.com/13/highcharts.js': { type: external }
     js/charts.js: {}

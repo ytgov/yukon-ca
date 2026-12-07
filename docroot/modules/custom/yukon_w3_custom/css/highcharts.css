@@ -22,6 +22,12 @@
   outline: none;
 }
 
+/* #1242: site has no dark mode. Highcharts injects its own color-scheme (light dark)
+   after this file, so the extra class is needed to win on specificity. */
+.chart-graph .highcharts-container {
+  color-scheme: light;
+}
+
 .highcharts-root {
   display: block;
 }
