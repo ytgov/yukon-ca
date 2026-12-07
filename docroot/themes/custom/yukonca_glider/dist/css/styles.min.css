@@ -1614,11 +1614,29 @@ h6,
 .z-10{
   z-index: 10;
 }
+.order-1{
+  order: 1;
+}
+.order-4{
+  order: 4;
+}
+.order-2{
+  order: 2;
+}
+.order-5{
+  order: 5;
+}
+.order-3{
+  order: 3;
+}
 .col-span-7{
   grid-column: span 7 / span 7;
 }
 .col-span-5{
   grid-column: span 5 / span 5;
+}
+.col-span-3{
+  grid-column: span 3 / span 3;
 }
 .float-right{
   float: right;
@@ -1660,6 +1678,10 @@ h6,
 .mx-1{
   margin-left: 0.25rem;
   margin-right: 0.25rem;
+}
+.\!my-0{
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
 }
 .my-4{
   margin-top: 1rem;
@@ -1805,6 +1827,9 @@ h6,
 .grid{
   display: grid;
 }
+.contents{
+  display: contents;
+}
 .hidden{
   display: none;
 }
@@ -1898,6 +1923,9 @@ h6,
 .grid-cols-1{
   grid-template-columns: repeat(1, minmax(0, 1fr));
 }
+.grid-cols-3{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .flex-row{
   flex-direction: row;
 }
@@ -1947,6 +1975,9 @@ h6,
 .gap-x-\[19px\]{
   -moz-column-gap: 19px;
   column-gap: 19px;
+}
+.self-center{
+  align-self: center;
 }
 .justify-self-end{
   justify-self: end;
@@ -2170,6 +2201,18 @@ h6,
 .pr-2{
   padding-right: 0.5rem;
 }
+.pt-3{
+  padding-top: 0.75rem;
+}
+.pb-3{
+  padding-bottom: 0.75rem;
+}
+.\!pl-0{
+  padding-left: 0px !important;
+}
+.pl-\[30px\]{
+  padding-left: 30px;
+}
 .pb-9{
   padding-bottom: 2.25rem;
 }
@@ -2229,6 +2272,10 @@ h6,
   font-size: 1.125rem;
   line-height: 1.75rem;
 }
+.text-h4-mobile{
+  font-size: 1.125rem;
+  line-height: 1.438rem;
+}
 .text-xl{
   font-size: 1.25rem;
   line-height: 1.75rem;
@@ -2269,6 +2316,9 @@ h6,
 .leading-5{
   line-height: 1.25rem;
 }
+.leading-none{
+  line-height: 1;
+}
 .leading-12{
   line-height: 3rem;
 }
@@ -2301,6 +2351,10 @@ h6,
 .text-alert-text{
   --tw-text-opacity: 1;
   color: rgb(68 65 66 / var(--tw-text-opacity));
+}
+.\!text-white{
+  --tw-text-opacity: 1 !important;
+  color: rgb(255 255 255 / var(--tw-text-opacity)) !important;
 }
 .text-blue-500{
   --tw-text-opacity: 1;
@@ -8600,8 +8654,14 @@ button#backtotop:focus-visible {
   }
 }
 @media (min-width: 768px){
+  .md\:order-none{
+    order: 0;
+  }
   .md\:order-last{
     order: 9999;
+  }
+  .md\:col-span-2{
+    grid-column: span 2 / span 2;
   }
   .md\:mb-11{
     margin-bottom: 2.75rem;
@@ -8647,6 +8707,9 @@ button#backtotop:focus-visible {
   }
   .md\:justify-between{
     justify-content: space-between;
+  }
+  .md\:self-auto{
+    align-self: auto;
   }
   .md\:px-20{
     padding-left: 5rem;
@@ -8698,6 +8761,10 @@ button#backtotop:focus-visible {
   .md\:text-heading{
     font-size: 1.375rem;
     line-height: 1.5rem;
+  }
+  .md\:text-h4{
+    font-size: 1.5rem;
+    line-height: 1.875rem;
   }
   .md\:first\:pt-0:first-child{
     padding-top: 0px;
