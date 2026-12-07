@@ -15,17 +15,11 @@ settings:
       value: facebook
       label: Facebook
     -
-      value: google_plus
-      label: 'Google +'
-    -
       value: instagram
       label: Instagram
     -
       value: linkedin
       label: Linkedin
-    -
-      value: twitter
-      label: Twitter
     -
       value: youtube
       label: YouTube
