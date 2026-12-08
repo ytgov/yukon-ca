@@ -59,6 +59,13 @@ class CoordinatedPublicationSubscriber implements EventSubscriberInterface {
       return;
     }
 
+    // The event also fires for a translation's own state change, carrying the
+    // default translation. Without this, publishing a "ready" translation while
+    // English is not live re-saves it forever.
+    if ($entity->getUntranslated()->moderation_state->value !== 'published') {
+      return;
+    }
+
     $auto_published = [];
     /** @var \Drupal\Core\Entity\RevisionableStorageInterface $node_storage */
     $node_storage = \Drupal::entityTypeManager()->getStorage('node');

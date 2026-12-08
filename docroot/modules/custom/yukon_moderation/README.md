@@ -83,6 +83,24 @@ Users can select any two revisions for comparison:
 
 ---
 
+### Bulk moderation actions
+
+**File:** `src/Plugin/Action/SetModerationState.php`, configured by `config/default/system.action.yukon_moderation_*.yml`
+
+The content list (`/admin/content`) offers: Publish content (workflow), Move to draft, Archive content, Submit for review, Submit for publish and Ready for coordinated publication. The stock Publish and Unpublish actions are hidden because Content Moderation forbids editing the `status` field.
+
+- Each page follows the workflow transitions and edit access of the current user, starting from its newest revision for the selected language.
+- Bulk publish is limited to publishers, site administrators and administrators.
+- Skipped pages are listed with the reason.
+- **French goes live with English only if it is marked "Ready for Coordinated Publication".** Any French version left unpublished is listed after publishing.
+- French added for the first time to a page that is already live is not picked up. Publish the French page itself.
+
+Self-check (local only, it creates and deletes content):
+
+```text
+drush php:script modules/custom/yukon_moderation/scripts/check_bulk_moderation.php
+```
+
 ## Drush test commands
 
 These commands verify the three main automated behaviours. Run them in sequence on a local DDEV environment. Each block creates a node, exercises the feature, checks the result, and cleans up.
