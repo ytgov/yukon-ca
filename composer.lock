@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "068ef9e7afda30df4a6607a44d029bdd",
+    "content-hash": "ea56f9ed9946ebbfb6f0a5142d8a10b6",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -5749,17 +5749,17 @@
         },
         {
             "name": "drupal/media_directories",
-            "version": "3.0.0-rc1",
+            "version": "3.0.2",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/media_directories.git",
-                "reference": "3.0.0-rc1"
+                "reference": "3.0.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/media_directories-3.0.0-rc1.zip",
-                "reference": "3.0.0-rc1",
-                "shasum": "c672816ba7750b74570e0fc635a2f2ffce866492"
+                "url": "https://ftp.drupal.org/files/projects/media_directories-3.0.2.zip",
+                "reference": "3.0.2",
+                "shasum": "b8ec9e49d2db099eafb6ef068f38df3b1c8fd586"
             },
             "require": {
                 "drupal/core": "^10.2 || ^11 || ^12"
@@ -5770,6 +5770,7 @@
                 "drupal/embed": "^1.6",
                 "drupal/entity_browser": "*",
                 "drupal/entity_embed": "*",
+                "drupal/entity_usage": "^5",
                 "drupal/focal_point": "^2.1",
                 "drupal/media_directories_browser": "*",
                 "drupal/media_directories_browser-media_directories_browser": "*",
@@ -5779,17 +5780,18 @@
             "suggest": {
                 "drupal/ai": "Required by the media_directories_ai submodule for AI-powered alt text and translations.",
                 "drupal/canvas": "Required by the media_directories_canvas submodule to use the media browser inside the Drupal Canvas page builder.",
+                "drupal/entity_usage": "Shows media usage in the media browser and tracks media linked with the File Link button.",
                 "drupal/focal_point": "Enables focal point support in the media browser.",
                 "drupal/svg_image": "Enables SVG support in image fields used by media types."
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "3.0.0-rc1",
-                    "datestamp": "1787462929",
+                    "version": "3.0.2",
+                    "datestamp": "1796593860",
                     "security-coverage": {
-                        "status": "not-covered",
-                        "message": "RC releases are not covered by Drupal security advisories."
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
                     }
                 }
             },
@@ -5798,6 +5800,10 @@
                 "GPL-2.0-or-later"
             ],
             "authors": [
+                {
+                    "name": "meelis82",
+                    "homepage": "https://www.drupal.org/user/1527930"
+                },
                 {
                     "name": "rang501",
                     "homepage": "https://www.drupal.org/user/235669"
@@ -5809,10 +5815,14 @@
             ],
             "description": "Adds a directory structure to Media entities with a Vue.js browser and editor integration.",
             "homepage": "https://www.drupal.org/project/media_directories",
+            "keywords": [
+                "Actively maintained",
+                "Administration tools"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/media_directories"
             },
-            "published-time": "2026-08-23T05:27:29+00:00"
+            "published-time": "2026-12-06T21:50:39+00:00"
         },
         {
             "name": "drupal/media_embed_extra",
