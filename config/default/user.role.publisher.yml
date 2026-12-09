@@ -40,6 +40,7 @@ dependencies:
     - toolbar
     - workbench
     - workbench_access
+    - yukon_moderation
 id: publisher
 label: Publisher
 weight: 5
@@ -58,6 +59,7 @@ permissions:
   - 'administer media'
   - 'administer menu'
   - 'administer nodes'
+  - 'bulk publish content'
   - 'create audio media'
   - 'create basic_page content'
   - 'create blog content'

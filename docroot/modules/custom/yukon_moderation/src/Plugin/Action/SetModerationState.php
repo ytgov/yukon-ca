@@ -30,11 +30,6 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 )]
 class SetModerationState extends ActionBase implements ContainerFactoryPluginInterface {
 
-  /**
-   * Roles allowed to bulk publish. Narrower than the "publish" transition.
-   */
-  const BULK_PUBLISH_ROLES = ['publisher', 'site_administrator', 'administrator'];
-
   public function __construct(
     array $configuration,
     $plugin_id,
@@ -116,8 +111,9 @@ class SetModerationState extends ActionBase implements ContainerFactoryPluginInt
       ->getActive('node', $node->id(), ['langcode' => $langcode])
       ->getTranslation($langcode);
 
-    if ($target === 'published' && !array_intersect(self::BULK_PUBLISH_ROLES, $account->getRoles())) {
-      return $this->t('only publishers can bulk publish');
+    // Narrower than the "publish" transitions, which other roles also hold.
+    if ($target === 'published' && !$account->hasPermission('bulk publish content')) {
+      return $this->t('you do not have permission to bulk publish');
     }
     if (!$latest->access('update', $account)) {
       return $this->t('you cannot edit this page');
