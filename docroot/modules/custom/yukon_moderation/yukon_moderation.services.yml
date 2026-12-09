@@ -1,5 +1,6 @@
 services:
   yukon_moderation.coordinated_publication_subscriber:
     class: Drupal\yukon_moderation\EventSubscriber\CoordinatedPublicationSubscriber
+    arguments: ['@entity_type.manager', '@state', '@messenger']
     tags:
       - { name: event_subscriber }

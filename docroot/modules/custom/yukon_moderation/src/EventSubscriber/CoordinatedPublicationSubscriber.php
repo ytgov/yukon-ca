@@ -2,6 +2,10 @@
 
 namespace Drupal\yukon_moderation\EventSubscriber;
 
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Messenger\MessengerInterface;
+use Drupal\Core\State\StateInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\node\NodeInterface;
 use Drupal\workbench_email\EventSubscriber\ContentModerationStateChangedEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -16,6 +20,8 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  */
 class CoordinatedPublicationSubscriber implements EventSubscriberInterface {
 
+  use StringTranslationTrait;
+
   /**
    * The moderation state that triggers coordinated publication.
    */
@@ -25,6 +31,22 @@ class CoordinatedPublicationSubscriber implements EventSubscriberInterface {
    * State API key prefix for tracking pending coordinated publications.
    */
   const STATE_KEY_PREFIX = 'yukon_moderation.coordinated_pending.';
+
+  /**
+   * Constructs the subscriber.
+   *
+   * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entityTypeManager
+   *   The entity type manager.
+   * @param \Drupal\Core\State\StateInterface $state
+   *   The state service.
+   * @param \Drupal\Core\Messenger\MessengerInterface $messenger
+   *   The messenger.
+   */
+  public function __construct(
+    protected EntityTypeManagerInterface $entityTypeManager,
+    protected StateInterface $state,
+    protected MessengerInterface $messenger,
+  ) {}
 
   /**
    * {@inheritdoc}
@@ -68,14 +90,14 @@ class CoordinatedPublicationSubscriber implements EventSubscriberInterface {
 
     $auto_published = [];
     /** @var \Drupal\Core\Entity\RevisionableStorageInterface $node_storage */
-    $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+    $node_storage = $this->entityTypeManager->getStorage('node');
 
     foreach ($entity->getTranslationLanguages(FALSE) as $lang_code => $language) {
       $translation = $entity->getTranslation($lang_code);
 
       $key = self::STATE_KEY_PREFIX . $entity->id() . '.' . $lang_code;
       $is_rfcp_in_entity = $translation->moderation_state->value === self::COORDINATED_STATE;
-      $rfcp_rid = \Drupal::state()->get($key);
+      $rfcp_rid = $this->state->get($key);
       $is_rfcp_pending = (bool) $rfcp_rid;
 
       if (!$is_rfcp_in_entity && !$is_rfcp_pending) {
@@ -105,7 +127,7 @@ class CoordinatedPublicationSubscriber implements EventSubscriberInterface {
     }
 
     if (!empty($auto_published)) {
-      \Drupal::messenger()->addStatus(t('The following translations were automatically published along with "@title": @langs.', [
+      $this->messenger->addStatus($this->t('The following translations were automatically published along with "@title": @langs.', [
         '@title' => $entity->label(),
         '@langs' => implode(', ', $auto_published),
       ]));
@@ -147,7 +169,7 @@ class CoordinatedPublicationSubscriber implements EventSubscriberInterface {
     }
 
     if (!empty($auto_archived)) {
-      \Drupal::messenger()->addStatus(t('The following translations were automatically archived along with "@title": @langs.', [
+      $this->messenger->addStatus($this->t('The following translations were automatically archived along with "@title": @langs.', [
         '@title' => $default->label(),
         '@langs' => implode(', ', $auto_archived),
       ]));
