@@ -128,11 +128,23 @@ class SetModerationState extends ActionBase implements ContainerFactoryPluginInt
     if ($current === $target) {
       return $this->t('it is already in that state');
     }
-    $targets = array_map(
-      fn($transition) => $transition->to()->id(),
-      $this->transitionValidation->getValidTransitions($latest, $account)
-    );
+    $valid = $this->transitionValidation->getValidTransitions($latest, $account);
+    $targets = array_map(fn($transition) => $transition->to()->id(), $valid);
     if (!in_array($target, $targets, TRUE)) {
+      // Name a state to go through first, if the user can get there in two
+      // steps (for example archived, then draft, then published).
+      foreach ($valid as $transition) {
+        $probe = clone $latest;
+        $probe->set('moderation_state', $transition->to()->id());
+        foreach ($this->transitionValidation->getValidTransitions($probe, $account) as $next) {
+          if ($next->to()->id() === $target) {
+            return $this->t('you cannot move it there from "@state"; move it to "@first" first', [
+              '@state' => $current,
+              '@first' => $transition->to()->label(),
+            ]);
+          }
+        }
+      }
       return $this->t('you cannot move it there from "@state"', ['@state' => $current]);
     }
 
