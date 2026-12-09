@@ -95,12 +95,6 @@ The content list (`/admin/content`) offers: Publish content (workflow), Move to 
 - **French goes live with English only if it is marked "Ready for Coordinated Publication".** Any French version left unpublished is listed after publishing.
 - French added for the first time to a page that is already live is not picked up. Publish the French page itself.
 
-Self-check (local only, it creates and deletes content):
-
-```text
-drush php:script modules/custom/yukon_moderation/scripts/check_bulk_moderation.php
-```
-
 ## Drush test commands
 
 These commands verify the three main automated behaviours. Run them in sequence on a local DDEV environment. Each block creates a node, exercises the feature, checks the result, and cleans up.
