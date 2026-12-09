@@ -1,0 +1,3 @@
+bulk publish content:
+  title: 'Bulk publish content'
+  description: 'Use the bulk "Publish content (workflow)" action on the content list. Each page still needs the usual publish transition and edit access.'

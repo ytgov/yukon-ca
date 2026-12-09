@@ -1,0 +1,7 @@
+action.configuration.yukon_moderation_set_state:
+  type: mapping
+  label: 'Set moderation state action'
+  mapping:
+    state:
+      type: string
+      label: 'Target moderation state'

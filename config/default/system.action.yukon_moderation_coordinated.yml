@@ -1,0 +1,13 @@
+uuid: fdfc388d-8d44-42d7-85b3-7717a5da73a2
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - yukon_moderation
+id: yukon_moderation_coordinated
+label: 'Ready for coordinated publication'
+type: node
+plugin: yukon_moderation_set_state
+configuration:
+  state: ready_for_coordinated_publication
