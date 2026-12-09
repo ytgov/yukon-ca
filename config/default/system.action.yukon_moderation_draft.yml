@@ -1,0 +1,13 @@
+uuid: a6d10804-6b00-43bb-8665-5dceba0ff337
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - yukon_moderation
+id: yukon_moderation_draft
+label: 'Move to draft'
+type: node
+plugin: yukon_moderation_set_state
+configuration:
+  state: draft

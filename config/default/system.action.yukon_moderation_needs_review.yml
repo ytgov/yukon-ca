@@ -1,0 +1,13 @@
+uuid: 4c6d8c0d-652d-4896-a0ba-5c218d094d83
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - yukon_moderation
+id: yukon_moderation_needs_review
+label: 'Submit for review'
+type: node
+plugin: yukon_moderation_set_state
+configuration:
+  state: needs_review

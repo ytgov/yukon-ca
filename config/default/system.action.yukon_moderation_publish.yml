@@ -1,0 +1,13 @@
+uuid: 989b3177-5053-4fb2-a4f4-d6912a0e86ee
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - yukon_moderation
+id: yukon_moderation_publish
+label: 'Publish content (workflow)'
+type: node
+plugin: yukon_moderation_set_state
+configuration:
+  state: published
