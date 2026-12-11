@@ -18,7 +18,7 @@ bundle: call_to_action
 label: 'Section title'
 description: 'Write a short and concise clear heading in sentence case.'
 required: true
-translatable: false
+translatable: true
 default_value: {  }
 default_value_callback: ''
 settings: {  }
