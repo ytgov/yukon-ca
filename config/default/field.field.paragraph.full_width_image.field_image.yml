@@ -19,7 +19,7 @@ bundle: full_width_image
 label: 'Image block'
 description: "IMPORTANT: For upload, your image must be in PNG or JPG format only.\r\nDescribe the image in the Alt text. Aim for a medium-high level of detail, keeping in mind the specific context of the image. The alt text will be used by assisted technology, screen readers, etc."
 required: true
-translatable: false
+translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:

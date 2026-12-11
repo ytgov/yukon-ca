@@ -79,3 +79,49 @@ function yukon_base_deploy_1055_normalize_cta_links() {
 
   return 'Updated ' . count($fixed) . ' Call to action links. Needs manual fix (no matching page): ' . ($manual ? implode('; ', $manual) : 'none');
 }
+
+/**
+ * Copy English image/video into existing French block translations (#1247).
+ *
+ * The media fields became translatable, so French translations that used to
+ * inherit the English value would otherwise show nothing. Handles the default
+ * revision and, when different, the newest revision (a draft). Translations
+ * that already have a value are skipped, so it is safe to re-run.
+ */
+function yukon_base_deploy_1247_copy_media_to_french() {
+  $fields = [
+    'text_and_image' => 'field_image',
+    'full_width_image' => 'field_image',
+    'video' => 'field_video',
+    'video_and_text' => 'field_video',
+  ];
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $copied = 0;
+  foreach ($fields as $type => $field) {
+    $ids = $storage->getQuery()->accessCheck(FALSE)->condition('type', $type)->execute();
+    foreach ($storage->loadMultiple($ids) as $paragraph) {
+      $revisions = [$paragraph];
+      $latest_id = $storage->getLatestRevisionId($paragraph->id());
+      if ($latest_id && $latest_id != $paragraph->getRevisionId()) {
+        $revisions[] = $storage->loadRevision($latest_id);
+      }
+      foreach ($revisions as $revision) {
+        if (!$revision->hasTranslation('fr')) {
+          continue;
+        }
+        $source = $revision->getUntranslated();
+        $french = $revision->getTranslation('fr');
+        if ($source->get($field)->isEmpty() || !$french->get($field)->isEmpty()) {
+          continue;
+        }
+        $french->set($field, $source->get($field)->getValue());
+        $revision->setNewRevision(FALSE);
+        // Don't bump "changed" or run translation side effects.
+        $revision->setSyncing(TRUE);
+        $revision->save();
+        $copied++;
+      }
+    }
+  }
+  return 'Copied English media into ' . $copied . ' French block translation revisions.';
+}
