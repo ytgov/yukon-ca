@@ -18,7 +18,7 @@ bundle: call_to_action
 label: 'Button text'
 description: 'Use an action verb eg. Apply for refund'
 required: true
-translatable: false
+translatable: true
 default_value: {  }
 default_value_callback: ''
 settings: {  }
