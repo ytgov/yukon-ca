@@ -240,3 +240,22 @@ function yukon_base_deploy_1247_copy_media_to_french() {
   }
   return 'Copied English media into ' . $copied . ' French block translation revisions.';
 }
+
+/**
+ * Replace the missing wetkit_wysiwyg_text format on Quick facts (refs #1252).
+ *
+ * The format no longer exists, so any revision still using it renders empty.
+ * Safe to re-run.
+ */
+function yukon_base_deploy_1252_fix_quick_facts_format() {
+  $db = \Drupal::database();
+  $total = 0;
+  foreach (['paragraph__field_facts', 'paragraph_revision__field_facts'] as $table) {
+    $total += $db->update($table)
+      ->fields(['field_facts_format' => 'full_html'])
+      ->condition('field_facts_format', 'wetkit_wysiwyg_text')
+      ->execute();
+  }
+  Cache::invalidateTags(['paragraph_view']);
+  return "Updated $total Quick facts rows to full_html.";
+}
