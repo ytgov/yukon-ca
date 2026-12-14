@@ -83,7 +83,12 @@ class SearchFilterForm extends FormBase {
       '#options' => $output,
       '#default_value' => $request->query->get('type'),
     ];
-    $published_status = ['' => 'Any', '1' => 'Published', '2' => 'Unpublished'];
+    $published_status = [
+      '' => 'Any',
+      '1' => 'Published',
+      '2' => 'Unpublished',
+      '3' => 'English archived, French not archived',
+    ];
     $form['published_status'] = [
       '#type' => 'select',
       '#title' => $this->t('Published status'),
