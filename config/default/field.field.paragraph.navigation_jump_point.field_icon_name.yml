@@ -19,7 +19,7 @@ bundle: navigation_jump_point
 label: Icon
 description: ''
 required: true
-translatable: false
+translatable: true
 default_value: {  }
 default_value_callback: ''
 settings: {  }
