@@ -1,7 +1,6 @@
 {% set prefix = 'contact-card' %}
 {% set classes = [
   prefix,
-  prefix ~ '--' ~ variant,
   'leading-none',
   'flex',
   'flex-col',
@@ -36,6 +35,16 @@
   {# Contact Info #}
   <div class="{{ prefix }}__info order-3 md:order-none px-3 pb-3">
     <div class="{{ prefix }}__details !pl-0">
+      {% if name or title %}
+        <div class="{{ prefix }}__person mb-2">
+          {% if name %}
+            <div class="font-medium">{{ name }}</div>
+          {% endif %}
+          {% if title %}
+            <div>{{ title }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
       {% if email %}
         <div class="{{ prefix }}__detail flex items-center gap-2 mb-2">
           <i class="fas fa-envelope" aria-hidden="true"></i>

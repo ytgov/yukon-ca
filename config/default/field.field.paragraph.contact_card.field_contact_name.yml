@@ -1,19 +1,19 @@
-uuid: 8725c627-d4aa-4ebd-90bc-85a7ada9730a
+uuid: 5571eb2a-dcb4-4cd5-9a7a-385ff87682e6
 langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.paragraph.field_individual_name
-    - paragraphs.paragraphs_type.contact_card_individual
+    - field.storage.paragraph.field_contact_name
+    - paragraphs.paragraphs_type.contact_card
   module:
     - tmgmt_content
 third_party_settings:
   tmgmt_content:
     excluded: false
-id: paragraph.contact_card_individual.field_individual_name
-field_name: field_individual_name
+id: paragraph.contact_card.field_contact_name
+field_name: field_contact_name
 entity_type: paragraph
-bundle: contact_card_individual
+bundle: contact_card
 label: Name
 description: ''
 required: false

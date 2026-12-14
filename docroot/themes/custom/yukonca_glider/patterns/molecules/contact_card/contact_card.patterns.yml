@@ -1,24 +1,7 @@
 contact_card:
   label: Contact Card
   description: A two-column contact card with contact details and a place highlight.
-  variants:
-    default:
-      label: Default
-      description: Contact details with a highlighted place panel.
-    individual:
-      label: Individual
-      description: A named person with job title, phone and email. Uses the name, title, phone and email fields only.
   fields:
-    name:
-      type: mixed
-      label: Name
-      description: Individual variant only. The person's name.
-      preview: 'Tim Kucharuk'
-    title:
-      type: mixed
-      label: Job title
-      description: Individual variant only. The person's job title.
-      preview: 'Press secretary, Cabinet Communications'
     heading:
       type: mixed
       label: Heading
@@ -29,6 +12,16 @@ contact_card:
       label: Instructional text
       description: Text explaining how/when to reach out.
       preview: 'Staff monitor email and phones Monday to Friday between 8:30 am and 4:30 pm.'
+    name:
+      type: mixed
+      label: Name
+      description: Optional. A contact person's name.
+      preview: 'Tim Kucharuk'
+    title:
+      type: mixed
+      label: Job title
+      description: Optional. The contact person's job title.
+      preview: 'Press secretary, Cabinet Communications'
     email:
       type: mixed
       label: Email
