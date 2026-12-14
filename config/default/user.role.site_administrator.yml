@@ -85,6 +85,7 @@ dependencies:
     - workbench
     - workbench_access
     - workbench_email
+    - yukon_moderation
 id: site_administrator
 label: 'Site Administrator'
 weight: 9
@@ -145,6 +146,7 @@ permissions:
   - 'administer workbench_email templates'
   - 'assign workbench access'
   - 'batch update workbench access'
+  - 'bulk publish content'
   - 'bypass node access'
   - 'create audio media'
   - 'create basic_page content'

@@ -1,0 +1,13 @@
+uuid: f733e307-6a90-4e1b-9589-fafce2da25bc
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - yukon_moderation
+id: yukon_moderation_archive
+label: 'Archive content'
+type: node
+plugin: yukon_moderation_set_state
+configuration:
+  state: archived
