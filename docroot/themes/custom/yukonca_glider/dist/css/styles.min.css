@@ -1742,6 +1742,9 @@ h6,
 .\!ml-0{
   margin-left: 0px !important;
 }
+.mb-4{
+  margin-bottom: 1rem;
+}
 .mb-0{
   margin-bottom: 0px;
 }
@@ -1762,9 +1765,6 @@ h6,
 }
 .mb-11{
   margin-bottom: 2.75rem;
-}
-.mb-4{
-  margin-bottom: 1rem;
 }
 .mt-2{
   margin-top: 0.5rem;
@@ -1987,6 +1987,9 @@ h6,
 .border-t{
   border-top-width: 1px;
 }
+.border-l-4{
+  border-left-width: 4px;
+}
 .border-b-\[12px\]{
   border-bottom-width: 12px;
 }
@@ -2035,6 +2038,10 @@ h6,
 .bg-gray-light{
   --tw-bg-opacity: 1;
   background-color: rgb(241 241 241 / var(--tw-bg-opacity));
+}
+.bg-alertinfo-background{
+  --tw-bg-opacity: 1;
+  background-color: rgb(212 236 239 / var(--tw-bg-opacity));
 }
 .bg-transparent{
   background-color: transparent;
@@ -2093,6 +2100,10 @@ h6,
 .py-0{
   padding-top: 0px;
   padding-bottom: 0px;
+}
+.py-3{
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 .py-4{
   padding-top: 1rem;
@@ -2221,13 +2232,13 @@ h6,
   font-size: 0.875rem;
   line-height: 1.25rem;
 }
-.text-5xl{
-  font-size: 3rem;
-  line-height: 1;
-}
 .text-lg{
   font-size: 1.125rem;
   line-height: 1.75rem;
+}
+.text-5xl{
+  font-size: 3rem;
+  line-height: 1;
 }
 .text-xl{
   font-size: 1.25rem;
@@ -2248,11 +2259,11 @@ h6,
 .font-medium{
   font-weight: 500;
 }
-.font-normal{
-  font-weight: 400;
-}
 .font-bold{
   font-weight: 700;
+}
+.font-normal{
+  font-weight: 400;
 }
 .font-light{
   font-weight: 300;
@@ -2289,6 +2300,10 @@ h6,
 .text-blue-400{
   --tw-text-opacity: 1;
   color: rgb(0 129 143 / var(--tw-text-opacity));
+}
+.text-alertinfo-text{
+  --tw-text-opacity: 1;
+  color: rgb(68 65 66 / var(--tw-text-opacity));
 }
 .text-black-light{
   --tw-text-opacity: 1;
@@ -8722,5 +8737,17 @@ button#backtotop:focus-visible {
   .lg\:pr-20{
     padding-right: 5rem;
   }
+}
+.\[\&_a\]\:text-blue-600 a{
+  --tw-text-opacity: 1;
+  color: rgb(0 69 78 / var(--tw-text-opacity));
+}
+.\[\&_a\]\:underline a{
+  -webkit-text-decoration-line: underline;
+  text-decoration-line: underline;
+}
+.hover\:\[\&_a\]\:no-underline a:hover{
+  -webkit-text-decoration-line: none;
+  text-decoration-line: none;
 }
 /*# sourceMappingURL=styles.min.css.map */

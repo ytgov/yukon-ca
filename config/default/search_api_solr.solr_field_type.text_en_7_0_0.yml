@@ -210,7 +210,7 @@ solr_configs:
               VALUE: '0.01'
             -
               name: thresholdTokenFrequency
-              VALUE: '.01'
+              VALUE: '.0001'
             -
               name: onlyMorePopular
               VALUE: 'true'
