@@ -1,20 +1,20 @@
-uuid: 199d42c9-7af6-4b91-9b57-27db1c5dc52a
+uuid: 5b1affee-265f-464c-894f-37b3631ce3e9
 langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.paragraph.field_individual_phone
-    - paragraphs.paragraphs_type.contact_card_individual
+    - field.storage.paragraph.field_contact_title
+    - paragraphs.paragraphs_type.contact_card
   module:
     - tmgmt_content
 third_party_settings:
   tmgmt_content:
     excluded: false
-id: paragraph.contact_card_individual.field_individual_phone
-field_name: field_individual_phone
+id: paragraph.contact_card.field_contact_title
+field_name: field_contact_title
 entity_type: paragraph
-bundle: contact_card_individual
-label: Phone
+bundle: contact_card
+label: 'Job title'
 description: ''
 required: false
 translatable: false

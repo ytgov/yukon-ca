@@ -1,11 +1,11 @@
-uuid: 01353c37-aa5a-45eb-a08f-26a35f09df63
+uuid: 401a0c4b-4f4b-4823-8df5-f4148c729804
 langcode: en
 status: true
 dependencies:
   module:
     - paragraphs
-id: paragraph.field_individual_phone
-field_name: field_individual_phone
+id: paragraph.field_contact_title
+field_name: field_contact_title
 entity_type: paragraph
 type: string
 settings:
