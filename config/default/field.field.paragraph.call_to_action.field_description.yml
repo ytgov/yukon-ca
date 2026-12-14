@@ -18,7 +18,7 @@ bundle: call_to_action
 label: 'Call to action description'
 description: ''
 required: false
-translatable: false
+translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:
