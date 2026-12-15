@@ -16,3 +16,35 @@ function yukon_base_update_9001() {
   \Drupal::service('single_content_sync.importer')->importFromFile($folder_path . '/assets/block_content-basic-f57e0545-bb31-41d3-8527-706b62cdcef2.yml');
   \Drupal::service('single_content_sync.importer')->importFromFile($folder_path . '/assets/block_content-icon-972ab644-d69b-4ad3-8f01-a729205c6f1f.yml');
 }
+
+/**
+ * Delete Twitter and Google+ social network paragraphs (refs #1186).
+ *
+ * Core refuses to remove a list option that stored data still uses, so these
+ * must go before the config import drops the options.
+ */
+function yukon_base_update_9002() {
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $ids = $storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'social_network')
+    ->condition('field_social_network_name', ['twitter', 'google_plus'], 'IN')
+    ->execute();
+  // Current values only: a paragraph edited from Twitter to another network
+  // must survive, even though an old revision still holds the removed value.
+  $paragraphs = $storage->loadMultiple($ids);
+  // Deleting a paragraph leaves its reference on the parent node dangling,
+  // which fails validation when an editor next saves the node. Drop the
+  // references from every revision first, bypassing entity saves so no new
+  // revisions or moderation transitions are created.
+  if ($paragraphs) {
+    $database = \Drupal::database();
+    foreach (['node__field_social_network', 'node_revision__field_social_network'] as $table) {
+      $database->delete($table)
+        ->condition('field_social_network_target_id', array_keys($paragraphs), 'IN')
+        ->execute();
+    }
+  }
+  $storage->delete($paragraphs);
+  return t('Deleted @count social network paragraphs.', ['@count' => count($paragraphs)]);
+}

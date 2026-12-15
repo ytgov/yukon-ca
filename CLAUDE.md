@@ -12,7 +12,7 @@ Drupal 11 site for Yukon.ca. Local dev via ddev (`ddev composer`, `ddev drush`, 
 
 - `main`: production. All PRs target `main`, whatever the type.
 - `staging` (UAT) and `staging-test` (TEST server): deployment branches, never PR targets. Merge approved branches into them manually (no PR), one at a time or grouped, with the issue number in the merge commit message. They exist to test all pending PR work together, so resolve conflicts by combining both sides, never dropping one, and check the result for unintended removals.
-- No separate release branches: the deployment log ([#975](https://github.com/ytgov/yukon-ca/issues/975)) plus the merge commits on `main` document what shipped.
+- Release branches are only for large batches: create `kellett-release-mmm-yy` from `main`, retarget the approved PRs to it, merge them with merge commits, then merge it into `main` with a merge commit (never squash) at deployment. Small releases go straight to `main`. The deployment log ([#975](https://github.com/ytgov/yukon-ca/issues/975)) plus the merge commits document what shipped.
 
 ## Deployments
 
