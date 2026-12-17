@@ -124,7 +124,20 @@ class ContentTranslationController extends ControllerBase {
       $query->condition('ct.type', $type);
     }
     $published_status = $request->query->get('published_status');
-    if (!empty($published_status) && $published_status != '') {
+    if ($published_status == 3) {
+      $en = $db->select('content_moderation_state_field_data', 'me')
+        ->fields('me', ['content_entity_id'])
+        ->where("me.content_entity_type_id = 'node' AND me.content_entity_id = ct.nid AND me.content_entity_revision_id = ct.vid AND me.langcode = 'en'")
+        ->condition('me.moderation_state', 'archived');
+      $query->exists($en);
+
+      $fr = $db->select('node_field_data', 'fr')->fields('fr', ['nid']);
+      $fr->join('content_moderation_state_field_data', 'mf', "mf.content_entity_type_id = 'node' AND mf.content_entity_id = fr.nid AND mf.content_entity_revision_id = fr.vid AND mf.langcode = fr.langcode");
+      $fr->where("fr.nid = ct.nid AND fr.langcode = 'fr'");
+      $fr->condition('mf.moderation_state', 'archived', '<>');
+      $query->exists($fr);
+    }
+    elseif (!empty($published_status)) {
       $query->condition('ct.status', $published_status == 2 ? '0' : '1');
     }
     $author = $request->query->get('author');
@@ -195,6 +208,19 @@ class ContentTranslationController extends ControllerBase {
       $labels[$machine_name] = $content_type->label();
     }
 
+    $nids = array_column($results, 'nid');
+    $states = $this->getModerationStates($nids);
+    // Nodes whose French translation has been published in any revision.
+    $once_published = $nids ? $db->select('node_field_revision', 'r')
+      ->fields('r', ['nid'])
+      ->condition('r.nid', $nids, 'IN')
+      ->condition('r.langcode', 'fr')
+      ->condition('r.status', 1)
+      ->execute()
+      ->fetchAllKeyed(0, 0) : [];
+    /** @var \Drupal\workflows\Entity\Workflow $workflow */
+    $workflow = $this->entityTypeManager->getStorage('workflow')->load('content');
+
     foreach ($results as $row) {
       $entity_id = $row->nid;
       $user_name = $this->get_username($row->uid);
@@ -233,12 +259,25 @@ class ContentTranslationController extends ControllerBase {
         $type = $row->type;
       }
 
+      $published = $row->status ? $this->t('Published') : $this->t('Unpublished');
+      if (($states[$row->nid]['en'] ?? '') === 'archived') {
+        $published = $this->t('Archived');
+        $french = $states[$row->nid]['fr'] ?? '';
+        if ($french && $french !== 'archived') {
+          $label = $workflow->getTypePlugin()->getState($french)->label();
+          if ($french !== 'published') {
+            $label .= ' (' . (isset($once_published[$row->nid]) ? $this->t('not currently published') : $this->t('never published')) . ')';
+          }
+          $published = Markup::create($published . '<br><span class="color-warning"><span aria-hidden="true">⚠ </span>' . $this->t('French: @state', ['@state' => $label]) . '</span>');
+        }
+      }
+
       $rows[] = [
         'data' => [
           Markup::create("<a href='" . $base_url . $alias . "'>" . $row->title . "</a><br><pre>" . $alias . "</pre>"),
           Markup::create($type . "<br>" . $department),
           $this->getTranslationStatusLabel($tr_row_status),
-          $row->status ? $this->t('Published') : $this->t('Unpublished'),
+          $published,
           Markup::create(date('Y-m-d H:i a', $row->changed) . ($user_name[0] && $user_name[1] ? "<br><a href='" . $user_name[1]->alias . "'>" . $user_name[0]->name . "</a>" : "")),
           Link::fromTextAndUrl($this->t('Edit'), Url::fromRoute('entity.node.edit_form', ['node' => $row->nid])),
         ],
@@ -246,6 +285,12 @@ class ContentTranslationController extends ControllerBase {
     }
 
     $build['filter_form'] = $form;
+
+    $build['total'] = [
+      '#type' => 'html_tag',
+      '#tag' => 'p',
+      '#value' => $this->formatPlural($total, '1 page found', '@count pages found'),
+    ];
 
     $build['table'] = [
       '#type' => 'table',
@@ -269,6 +314,32 @@ class ContentTranslationController extends ControllerBase {
     ];
 
     return $build;
+  }
+
+  /**
+   * Gets the current moderation state of each node, per language.
+   *
+   * @param array $nids
+   *   Node IDs.
+   *
+   * @return array
+   *   Moderation state names, keyed by node ID and then langcode.
+   */
+  private function getModerationStates(array $nids): array {
+    if (!$nids) {
+      return [];
+    }
+    $query = Database::getConnection()->select('node_field_data', 'n');
+    $query->join('content_moderation_state_field_data', 'm', "m.content_entity_type_id = 'node' AND m.content_entity_id = n.nid AND m.content_entity_revision_id = n.vid AND m.langcode = n.langcode");
+    $query->fields('n', ['nid', 'langcode']);
+    $query->fields('m', ['moderation_state']);
+    $query->condition('n.nid', $nids, 'IN');
+
+    $states = [];
+    foreach ($query->execute() as $record) {
+      $states[$record->nid][$record->langcode] = $record->moderation_state;
+    }
+    return $states;
   }
 
   function get_username($uid) {

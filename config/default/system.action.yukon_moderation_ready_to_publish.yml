@@ -1,0 +1,13 @@
+uuid: a61f1a8c-7398-4e84-bb47-f324a8401014
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - yukon_moderation
+id: yukon_moderation_ready_to_publish
+label: 'Submit for publish'
+type: node
+plugin: yukon_moderation_set_state
+configuration:
+  state: ready_to_publish

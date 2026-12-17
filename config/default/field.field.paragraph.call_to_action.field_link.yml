@@ -19,7 +19,7 @@ bundle: call_to_action
 label: Link
 description: 'Start typing the URL where link goes to.'
 required: true
-translatable: false
+translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:
