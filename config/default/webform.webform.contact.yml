@@ -1,6 +1,6 @@
 uuid: 81d3bab9-864f-44c7-8b10-d9677c1b10ec
 langcode: en
-status: open
+status: closed
 dependencies:
   enforced:
     module:
