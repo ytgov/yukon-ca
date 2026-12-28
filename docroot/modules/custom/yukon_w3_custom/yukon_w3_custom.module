@@ -178,7 +178,7 @@ function yukon_w3_custom_preprocess_views_view(&$variables) {
     $variables['category_filter'] = $view->exposed_data['field_category_target_id'];
     $variables['year'] = $view->exposed_data['event_year_filter'];
     $variables['month'] = $view->exposed_data['event_month_filter'];
-    $variables['team'] = $view->exposed_data['field_yukon_editorial_team_target_id'];
+    $variables['team'] = $view->exposed_data['field_department_term_target_id'];
 
   }
   if ($view->id() == 'places_listing') {

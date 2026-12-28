@@ -52,10 +52,12 @@ class MonthEventFilter extends FilterPluginBase {
 
     /** @var \Drupal\views\Plugin\views\query\Sql $query */
     $query = $this->query;
+    // Alias Views gave the occurrences relationship's date_recur join.
+    $alias = $this->view->relationship['field_event_start_time_occurrences']->alias;
 
     if (!empty($this->value[0])) {
       $month_num = date('m', strtotime($this->value[0]));
-      $query->addWhereExpression(0, "EXTRACT(MONTH FROM date_recur__node__field_event_start_time.field_event_start_time_value) = :month", [':month' => $month_num]);
+      $query->addWhereExpression(0, "EXTRACT(MONTH FROM $alias.field_event_start_time_value) = :month", [':month' => $month_num]);
     }
   }
 

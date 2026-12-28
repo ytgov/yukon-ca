@@ -66,10 +66,10 @@
           <p class="section-title">{{ 'Filter'|t }} </p>
           <div class="applied-items">
               {% if community != 'All' %}
-                <a class="applied-item" href="{{ app.request.uri }}?field_community_target_id=All&field_category_target_id={{ category_filter }}&event_year_filter={{ year }}&event_month_filter={{ month }}&field_yukon_editorial_team_target_id={{ team }}">{{ community }}</a>
+                <a class="applied-item" href="{{ app.request.uri }}?field_community_target_id=All&field_category_target_id={{ category_filter }}&event_year_filter={{ year }}&event_month_filter={{ month }}&field_department_term_target_id={{ team }}">{{ community }}</a>
               {% endif %}
               {% if category != 'All' %}
-                <a class="applied-item" href="{{ app.request.uri }}?field_community_target_id={{ community_filter }}&field_category_target_id=All&event_year_filter={{ year }}&event_month_filter={{ month }}&field_yukon_editorial_team_target_id={{ team }}">{{ category }}</a>
+                <a class="applied-item" href="{{ app.request.uri }}?field_community_target_id={{ community_filter }}&field_category_target_id=All&event_year_filter={{ year }}&event_month_filter={{ month }}&field_department_term_target_id={{ team }}">{{ category }}</a>
               {% endif %}
           </div>
       </div>
