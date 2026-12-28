@@ -61,7 +61,7 @@
       {{ attachment_before }}
     </div>
   {% endif %}
-  {% if community != 'All' or category != 'All' %}
+  {% if community != 'All' or category != 'All' or year != 'All' or month != 'All' or team != 'All' %}
       <div class="applied-filters">
           <p class="section-title">{{ 'Filter'|t }} </p>
           <div class="applied-items">
@@ -70,6 +70,15 @@
               {% endif %}
               {% if category != 'All' %}
                 <a class="applied-item" href="{{ app.request.uri }}?field_community_target_id={{ community_filter }}&field_category_target_id=All&event_year_filter={{ year }}&event_month_filter={{ month }}&field_department_term_target_id={{ team }}">{{ category }}</a>
+              {% endif %}
+              {% if year != 'All' %}
+                <a class="applied-item" href="{{ app.request.uri }}?field_community_target_id={{ community_filter }}&field_category_target_id={{ category_filter }}&event_year_filter=All&event_month_filter={{ month }}&field_department_term_target_id={{ team }}">{{ year }}</a>
+              {% endif %}
+              {% if month != 'All' %}
+                <a class="applied-item" href="{{ app.request.uri }}?field_community_target_id={{ community_filter }}&field_category_target_id={{ category_filter }}&event_year_filter={{ year }}&event_month_filter=All&field_department_term_target_id={{ team }}">{{ month_label }}</a>
+              {% endif %}
+              {% if team != 'All' %}
+                <a class="applied-item" href="{{ app.request.uri }}?field_community_target_id={{ community_filter }}&field_category_target_id={{ category_filter }}&event_year_filter={{ year }}&event_month_filter={{ month }}&field_department_term_target_id=All">{{ team_name }}</a>
               {% endif %}
           </div>
       </div>
