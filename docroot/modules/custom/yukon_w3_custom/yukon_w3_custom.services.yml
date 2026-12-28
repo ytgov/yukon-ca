@@ -1,0 +1,7 @@
+services:
+  yukon_w3_custom.campaign_breadcrumb_builder:
+    class: Drupal\yukon_w3_custom\CampaignBreadcrumbBuilder
+    arguments: ['@entity.repository']
+    # Above easy_breadcrumb (1003).
+    tags:
+      - { name: breadcrumb_builder, priority: 1100 }
