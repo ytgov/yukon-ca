@@ -47,9 +47,11 @@ class YearEventFIlter extends FilterPluginBase {
 
     /** @var \Drupal\views\Plugin\views\query\Sql $query */
     $query = $this->query;
+    // Alias Views gave the occurrences relationship's date_recur join.
+    $alias = $this->view->relationship['field_event_start_time_occurrences']->alias;
     // dump($query); die;.
     if (!empty($this->value[0])) {
-      $query->addWhereExpression(0, "EXTRACT(YEAR FROM date_recur__node__field_event_start_time.field_event_start_time_value) = :year", [':year' => $this->value[0]]);
+      $query->addWhereExpression(0, "EXTRACT(YEAR FROM $alias.field_event_start_time_value) = :year", [':year' => $this->value[0]]);
     }
   }
 

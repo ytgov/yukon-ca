@@ -14,7 +14,7 @@ display:
         field_category_target_id:
           expose:
             label: Catégorie
-        field_yukon_editorial_team_target_id:
+        field_department_term_target_id:
           expose:
             label: Ministères
         event_year_filter:
